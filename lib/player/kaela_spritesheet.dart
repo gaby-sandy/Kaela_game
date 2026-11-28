@@ -19,4 +19,12 @@ class KaelaSpriteSheet {
           textureSize: Vector2(32, 48),
         ),
       );
-}
+static Future<SpriteAnimation> get jump => SpriteAnimation.load(
+      'player/kaela_jump.png',
+      SpriteAnimationData.sequenced(
+        amount: 4,               // A imagem tem 4 quadros
+        stepTime: 0.1,           
+        textureSize: Vector2(32,48), // ⚠️ Coloque o tamanho EXATO de 1 quadro aqui
+        loop: false
+      ),
+    );}

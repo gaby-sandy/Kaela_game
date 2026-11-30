@@ -1,6 +1,8 @@
 import 'package:bonfire/bonfire.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'player/kaela.dart';
+import 'enemies/goblin.dart';
 
 void main() {
   runApp(const KaelaRPG());
@@ -15,28 +17,35 @@ class KaelaRPG extends StatelessWidget {
       title: 'Kaela RPG',
       home: Scaffold(
         body: BonfireWidget(
-         map: WorldMapByTiled(
-  WorldMapReader.fromAsset('maps/aldravia.json'),
-  forceTileSize: Vector2(32, 32),
-),
-          player: Kaela(position: Vector2(100, 100)),
-          playerControllers: [
-  Joystick(
-    directional: JoystickDirectional(),
-    actions: [
-      JoystickAction(
-        actionId: 1,
-        margin: const EdgeInsets.only(bottom: 80, right: 80),
-        size: 60,
-        color: Colors.blue.withOpacity(0.5),
-      ),
-    ],
-  ),
-],
-          cameraConfig: CameraConfig(
-            zoom: 1.5,
-            moveOnlyMapArea: true,
+          map: WorldMapByTiled(
+            WorldMapReader.fromAsset('maps/aldravia.json'),
+            forceTileSize: Vector2(32, 32),
           ),
+          player: Kaela(position: Vector2(100, 100)),
+          components: [
+            Goblin(position: Vector2(200, 200)),
+            Goblin(position: Vector2(300, 300)),
+          ],
+          playerControllers: [
+            Joystick(
+              directional: JoystickDirectional(),
+              actions: [
+                JoystickAction(
+                  actionId: 1,
+                  margin: const EdgeInsets.only(bottom: 60, right: 60),
+                  size: 60,
+                  color: Colors.blue.withOpacity(0.5),
+                ),
+                JoystickAction(
+                  actionId: 2,
+                  margin: const EdgeInsets.only(bottom: 140, right: 60),
+                  size: 60,
+                  color: Colors.red.withOpacity(0.5),
+                ),
+              ],
+            ),
+          ],
+          cameraConfig: CameraConfig(zoom: 1.5, moveOnlyMapArea: true),
         ),
       ),
     );

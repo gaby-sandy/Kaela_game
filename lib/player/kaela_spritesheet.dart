@@ -31,7 +31,7 @@ class KaelaSpriteSheet {
     'player/kaela_attack.png',
     SpriteAnimationData.sequenced(
       amount: 5,
-      stepTime: 0.15,
+      stepTime: 0.20,
       textureSize: Vector2(32, 48),
       loop: false,
     ),

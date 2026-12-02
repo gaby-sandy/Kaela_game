@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'player/kaela.dart';
 import 'enemies/goblin.dart';
 
+import 'player/kaela_hud.dart';
+
 void main() {
   runApp(const KaelaRPG());
 }
@@ -46,6 +48,8 @@ class KaelaRPG extends StatelessWidget {
             ),
           ],
           cameraConfig: CameraConfig(zoom: 1.5, moveOnlyMapArea: true),
+          overlayBuilderMap: {'hud': (context, game) => const KaelaHUD()},
+          initialActiveOverlays: const ['hud'],
         ),
       ),
     );

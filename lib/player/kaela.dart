@@ -4,15 +4,18 @@ import 'package:bonfire/bonfire.dart';
 
 import 'kaela_spritesheet.dart';
 
+import 'package:new_game/game_state.dart';
+
 class Kaela extends SimplePlayer with WithCollision {
   double nivelPetrificacao = 0.0;
+
+  double defesa = 0.3;
 
   bool _pulando = false;
   double _tempoPulo = 0.0;
   static const double _duracaoPulo = 0.4;
   static const double _alturaPulo = 28.0;
-
-  final _attackTick = IntervalTick(400);
+  double _cooldownAtaque = 0;
 
   Kaela({required super.position})
     : super(
@@ -24,7 +27,13 @@ class Kaela extends SimplePlayer with WithCollision {
           runRight: KaelaSpriteSheet.runRight,
           enabledFlipX: true,
         ),
-      );
+      ) {
+    life.onRemoveLifeListener((amount) {
+      GameState.instance.receberDano(amount);
+    });
+
+    life.receivesAttackFrom = AcceptableAttackOriginEnum.ENEMY;
+  }
 
   @override
   Future<void> onLoad() async {
@@ -36,16 +45,18 @@ class Kaela extends SimplePlayer with WithCollision {
   void onJoystickAction(JoystickActionEvent event) {
     if (event.event == ActionEvent.DOWN) {
       if (event.id == 1) {
-        pular(); // Botão 1 = Pulo
+        pular();
       } else if (event.id == 2) {
-        _tentarAtacar(); // Botão 2 = Ataque
+        _tentarAtacar();
       }
     }
     super.onJoystickAction(event);
   }
 
   void _tentarAtacar() {
-    if (!_attackTick.update(0)) return;
+    if (_cooldownAtaque > 0 || life.isDead) return;
+
+    _cooldownAtaque = 0.4;
 
     attack.melee(damage: 15, size: Vector2(32, 32), withPush: true);
 
@@ -59,7 +70,7 @@ class Kaela extends SimplePlayer with WithCollision {
   }
 
   void pular() {
-    if (_pulando) return;
+    if (_pulando || life.isDead) return;
     _pulando = true;
     _tempoPulo = 0.0;
 
@@ -77,7 +88,9 @@ class Kaela extends SimplePlayer with WithCollision {
   void update(double dt) {
     super.update(dt);
 
-    _attackTick.update(dt);
+    if (_cooldownAtaque > 0) {
+      _cooldownAtaque -= dt;
+    }
 
     if (!_pulando) return;
     _tempoPulo += dt;

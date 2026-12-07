@@ -1,28 +1,51 @@
 import 'package:flutter/foundation.dart';
 
 class GameState extends ChangeNotifier {
-  static final GameState instance = GameState._();
   GameState._();
+  static final GameState instance = GameState._();
 
-  double vida = 100;
+  double _petrificacao = 0.0;
+  double _vida = 100;
   final double vidaMaxima = 100;
-  double petrificacao = 0.0;
-  int sementes = 7;
+
+  int sementesRestantes = 7;
   bool trevoIntacto = true;
 
-  void receberDano(double dano) {
-    vida = (vida - dano).clamp(0.0, vidaMaxima);
+  double get petrificacao => _petrificacao;
+  set petrificacao(double valor) {
+    _petrificacao = valor.clamp(0.0, 1.0);
+    notifyListeners();
+  }
+
+  double get vida => _vida;
+  set vida(double valor) {
+    _vida = valor.clamp(0.0, vidaMaxima);
+    notifyListeners();
+  }
+
+  int get sementes => sementesRestantes;
+  set sementes(int valor) {
+    sementesRestantes = valor.clamp(0, 7);
     notifyListeners();
   }
 
   void testemunhar(double peso) {
-    petrificacao = (petrificacao + peso).clamp(0.0, 1.0);
-    notifyListeners(); // ≈ setState global — quem escuta, redesenha
+    _petrificacao = (_petrificacao + peso).clamp(0.0, 1.0);
+    notifyListeners();
+  }
+
+  void receberDano(double dano) {
+    _vida = (_vida - dano).clamp(0.0, vidaMaxima);
+    notifyListeners();
   }
 
   void plantarSemente() {
-    if (sementes > 0) {
-      sementes--;
+    plantar();
+  }
+
+  void plantar() {
+    if (sementesRestantes > 0) {
+      sementesRestantes--;
       notifyListeners();
     }
   }

@@ -50,6 +50,12 @@ As sprites são criadas e ajustadas manualmente, frame a frame. A personagem car
 
 ## 🆕 Novas Atualizações
 
+- **Animações dos personagens em reconstrução:** os spritesheets e os ciclos de animação de Kaela, Darius e Goblins estão sendo refeitos para melhorar visualização, alinhamento dos quadros e integração com o movimento.
+- **Kaela:** normalização das spritesheets para tamanho, escala e alinhamento consistentes nas ações de idle, caminhada, ataque, pulo e defesa.
+- **Darius:** implementação do personagem aliado, com spritesheets próprias, inteligência artificial de combate contra Goblins e sistema de diálogo.
+- **Sistema de estado global:** `GameState` ampliado para controlar vida, petrificação, sementes restantes e o estado do trevo.
+- **Testes automatizados:** correção da API de `GameState` e validação da vida, dano, petrificação, sementes, Kaela e Goblins.
+- **Limpeza do projeto:** comentários de desenvolvimento foram removidos dos arquivos Dart da implementação principal.
 - **Sistema de combate:** Kaela possui ataque corpo a corpo com dano, empurrão e cooldown.
 - **Animação de ataque:** novo spritesheet `kaela_attack.png` com cinco quadros.
 - **Barra de vida:** HUD integrado ao jogo com atualização em tempo real.
@@ -83,6 +89,7 @@ As sprites são criadas e ajustadas manualmente, frame a frame. A personagem car
 - [ ] Integração da câmera seguindo a personagem (Camera do Bonfire)
 - [ ] Animações de interação e morte
 - [ ] Cenário inicial (ruínas de Aldravia)
+- [ ] Refazer as animações de Kaela, Darius e Goblins
 
 ### 📋 Planejado (Roadmap)
 - [ ] Mecânica do "Pacote de Sementes" (ativação de efeitos únicos por semente)

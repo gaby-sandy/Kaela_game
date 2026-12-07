@@ -1,5 +1,5 @@
 import 'package:bonfire/bonfire.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'goblin_spritesheet.dart';
 import '../player/kaela.dart';
@@ -22,7 +22,7 @@ class Goblin extends SimpleEnemy with WithCollision, WithLifeBar {
         ),
       ) {
     lifeBar.setup(borderRadius: BorderRadius.circular(2), borderWidth: 2);
-    life.receivesAttackFrom = AcceptableAttackOriginEnum.PLAYER_AND_ALLY;
+    life.receivesAttackFrom = AcceptableAttackOriginEnum.ALL;
   }
 
   @override

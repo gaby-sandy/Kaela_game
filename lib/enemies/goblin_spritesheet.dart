@@ -32,7 +32,7 @@ class GoblinSpriteSheet {
   );
 
   static Future<SpriteAnimation> get dieRight => SpriteAnimation.load(
-    'enemies/goblin_die.png',
+    'enemies/goblin_death.png',
     SpriteAnimationData.sequenced(
       amount: 5,
       stepTime: 0.12,

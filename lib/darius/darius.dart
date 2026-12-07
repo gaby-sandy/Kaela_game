@@ -37,6 +37,7 @@ class Darius extends SimpleEnemy with WithSensor {
         animacoes: SimpleDirectionAnimation(
           idleRight: DariusSpriteSheet.idleRight,
           runRight: DariusSpriteSheet.runRight,
+          enabledFlipX: true,
         ),
       );
 
@@ -46,7 +47,10 @@ class Darius extends SimpleEnemy with WithSensor {
   }) : _animacoes = animacoes,
        super(
          position: position,
-         size: Vector2(32, 64),
+         size: Vector2(
+           DariusSpriteSheet.componentSize,
+           DariusSpriteSheet.componentSize,
+         ),
          speed: 120,
          life: 100,
          animation: animacoes,
@@ -60,9 +64,11 @@ class Darius extends SimpleEnemy with WithSensor {
 
   @override
   Future<void> onLoad() async {
+    await DariusSpriteSheet.preload();
+
     await super.onLoad();
 
-    add(RectangleHitbox(size: Vector2(20, 20), position: Vector2(6, 12)));
+    add(RectangleHitbox(size: Vector2(18, 14), position: Vector2(23, 41)));
 
     sensor.onContactListener((component) {
       if (component is Player &&
